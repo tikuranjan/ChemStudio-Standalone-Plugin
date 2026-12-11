@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chem Studio for Excel</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <style>
+        body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
+        h2 { margin: 0 0 8px; font-size: 16px; color: #0f5f5b; }
+        p { font-size: 12.5px; color: #475569; line-height: 1.5; }
+        .btn { width: 100%; padding: 10px 14px; border: 0; border-radius: 8px; background: #0f5f5b; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; margin-top: 10px; }
+        .btn:hover { background: #0b4a47; }
+        .btn-sec { background: #e2e8f0; color: #1e293b; }
+        .btn-sec:hover { background: #cbd5e1; }
+        label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin-top: 12px; cursor: pointer; }
+        #status { margin-top: 12px; font-size: 12px; color: #0f5f5b; min-height: 18px; }
+    </style>
+</head>
+<body>
+    <h2>Chem Studio for Excel</h2>
+    <p>Open the full-width 2D/3D chemical structure editor in a floating window and insert molecules directly onto your active worksheet.</p>
+
+    <button id="btn-open-editor" class="btn">Open Chem Studio Editor</button>
+    <button id="btn-edit-selected" class="btn btn-sec">Edit Selected Structure</button>
+
+    <label>
+        <input type="checkbox" id="chk-write-meta" checked />
+        Also write Formula, MW &amp; SMILES to active cell row
+    </label>
+
+    <div id="status"></div>
+
+    <script src="taskpane.js"></script>
+</body>
+</html>

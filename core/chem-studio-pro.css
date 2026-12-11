@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Chem Studio — professional tool design
+   Loaded AFTER styles.css. Every rule is scoped to #chem-view-container so it
+   wins over the older layered overrides without touching them.
+   ========================================================================== */
+
+#chem-view-container {
+    --cs-bg: #eef3f4;
+    --cs-panel: #ffffff;
+    --cs-line: #d5dfe2;
+    --cs-ink: #13272b;
+    --cs-muted: #5d7277;
+    --cs-accent: #0f5f5b;
+    --cs-accent-2: #0b4a47;
+    --cs-accent-soft: #e2f1ef;
+    --cs-hover: #f1f6f6;
+    --cs-danger: #b42318;
+    --cs-danger-soft: #fdecea;
+    --cs-canvas: #ffffff;
+    --cs-dot: #d3dfe2;
+    --cs-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --cs-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 16px;
+    background: var(--cs-bg);
+    color: var(--cs-ink);
+    font-family: var(--cs-font);
+    font-size: 13px;
+}
+
+body.tl-dark #chem-view-container {
+    --cs-bg: #0b1220;
+    --cs-panel: #121c2e;
+    --cs-line: #26364f;
+    --cs-ink: #e6edf5;
+    --cs-muted: #8ea3b8;
+    --cs-accent: #14736d;
+    --cs-accent-2: #0d534f;
+    --cs-accent-soft: #123331;
+    --cs-hover: #1a2a41;
+    --cs-danger: #f87171;
+    --cs-danger-soft: #3a1a1f;
+    --cs-canvas: #0f1a2b;
+    --cs-dot: #22324a;
+}
+
+/* ---------- Mode tabs (2D/3D Editor, Library, NMR, HELM) ---------- */
+#chem-view-container .cs-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+#chem-view-container .cs-mode-tab {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--cs-line);
+    border-radius: 8px;
+    background: var(--cs-panel);
+    color: var(--cs-ink);
+    font: 600 12.5px/1 var(--cs-font);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+#chem-view-container .cs-mode-tab:hover { background: var(--cs-hover); }
+#chem-view-container .cs-mode-tab.is-active,
+#chem-view-container .cs-mode-tab[aria-selected="true"] {
+    background: var(--cs-accent);
+    border-color: var(--cs-accent);
+    color: #ffffff;
+}
+#chem-view-container .cs-mode-tab:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+
+/* ---------- Toolbar card ---------- */
+#chem-view-container .cs-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cs-panel);
+    border: 1px solid var(--cs-line);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    padding: 6px 8px;
+}
+#chem-view-container .cs-tb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 6px;
+    padding: 4px 2px;
+}
+#chem-view-container .cs-tb-row-ctx {
+    align-items: center;
+    border-top: 1px dashed var(--cs-line);
+    margin-top: 4px;
+    padding-top: 8px;
+}
+#chem-view-container .cs-tb-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0 6px;
+    margin: 0;
+    min-width: 0;
+}
+#chem-view-container .cs-tb-caption {
+    margin: 0;
+    padding-left: 2px;
+    font: 700 9.5px/1 var(--cs-font);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--cs-muted);
+}
+#chem-view-container .cs-tb-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+#chem-view-container .cs-tb-sep {
+    width: 1px;
+    align-self: stretch;
+    background: var(--cs-line);
+    margin: 4px 2px;
+}
+#chem-view-container .cs-tb-label {
+    font: 600 11.5px/1 var(--cs-font);
+    color: var(--cs-muted);
+    padding: 0 2px 0 4px;
+}
+
+/* ---------- Buttons ---------- */
+#chem-view-container .cs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--cs-ink);
+    font: 600 12px/1 var(--cs-font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+#chem-view-container .cs-btn:hover { background: var(--cs-hover); border-color: var(--cs-line); }
+#chem-view-container .cs-btn:active { transform: translateY(1px); }
+#chem-view-container .cs-btn.icon { width: 30px; padding: 0; }
+#chem-view-container .cs-btn.primary { background: var(--cs-accent); color: #ffffff; }
+#chem-view-container .cs-btn.primary:hover { background: var(--cs-accent-2); border-color: var(--cs-accent-2); }
+#chem-view-container .cs-btn.danger { color: var(--cs-danger); }
+#chem-view-container .cs-btn.danger:hover { background: var(--cs-danger-soft); border-color: transparent; }
+#chem-view-container .cs-btn:focus-visible,
+#chem-view-container .cs-chip:focus-visible,
+#chem-view-container .cs-swatch:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+
+#chem-view-container .cs-ico {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Inputs ---------- */
+#chem-view-container .cs-input,
+#chem-view-container .cs-select {
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid var(--cs-line);
+    border-radius: 7px;
+    background: var(--cs-panel);
+    color: var(--cs-ink);
+    font: 500 12px/1 var(--cs-font);
+    box-sizing: border-box;
+}
+#chem-view-container .cs-input { min-width: 150px; }
+#chem-view-container .cs-input-mono { font-family: var(--cs-mono); min-width: 210px; }
+#chem-view-container .cs-input-cell { width: 64px; min-width: 0; text-align: center; font-family: var(--cs-mono); }
+#chem-view-container .cs-select { padding-right: 26px; cursor: pointer; min-width: 120px; }
+#chem-view-container .cs-input:focus,
+#chem-view-container .cs-select:focus {
+    outline: none;
+    border-color: var(--cs-accent);
+    box-shadow: 0 0 0 3px var(--cs-accent-soft);
+}
+#chem-view-container .cs-color {
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid var(--cs-line);
+    border-radius: 7px;
+    background: var(--cs-panel);
+    cursor: pointer;
+}
+
+/* ---------- Chips (elements, functional groups, Auto) ---------- */
+#chem-view-container .cs-chip {
+    min-width: 32px;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--cs-line);
+    border-radius: 6px;
+    background: var(--cs-panel);
+    color: var(--cs-ink);
+    font: 700 12px/1 var(--cs-font);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+#chem-view-container .cs-chip:hover { background: var(--cs-hover); }
+#chem-view-container .cs-chip.is-on {
+    background: var(--cs-accent);
+    border-color: var(--cs-accent);
+    color: #ffffff;
+}
+
+/* ---------- Color swatches ---------- */
+#chem-view-container .cs-swatch {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid var(--cs-panel);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--cs-line);
+    cursor: pointer;
+    transition: transform .12s;
+}
+#chem-view-container .cs-swatch:hover { transform: scale(1.12); }
+#chem-view-container .cs-swatch.pastel-swatch { width: 18px; height: 18px; border-radius: 5px; }
+#chem-view-container .cs-swatch.is-on { box-shadow: 0 0 0 2px var(--cs-accent); }
+
+/* ---------- Left tool palette (icon + label tiles, like ChemDraw/Ketcher) ---------- */
+#chem-view-container .chem-main-body {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 0;
+}
+#chem-view-container .chem-left-palette.chem-palette-2col {
+    flex: 0 0 124px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 3px;
+    padding: 6px;
+    background: var(--cs-panel);
+    border: 1px solid var(--cs-line);
+    border-radius: 12px;
+    max-height: 760px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+#chem-view-container .chem-left-palette .chem-pal-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 6px 2px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cs-ink);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+}
+#chem-view-container .chem-left-palette .chem-pal-btn:hover { background: var(--cs-hover); }
+#chem-view-container .chem-left-palette .chem-pal-btn.is-on {
+    background: var(--cs-accent-soft);
+    border-color: var(--cs-accent);
+    color: var(--cs-accent);
+}
+#chem-view-container .chem-left-palette .chem-pal-btn.danger { color: var(--cs-danger); }
+#chem-view-container .chem-left-palette .chem-pal-btn span {
+    font: 600 10.5px/1.1 var(--cs-font);
+    color: inherit;
+    text-align: center;
+    white-space: nowrap;
+}
+#chem-view-container .chem-left-palette .chem-pal-icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#chem-view-container .chem-left-palette .chem-pal-sep {
+    grid-column: 1 / -1;
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--cs-line);
+}
+
+/* ---------- Workspace panes ---------- */
+#chem-view-container .chem-workspace {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+}
+#chem-view-container .chem-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--cs-panel);
+    border: 1px solid var(--cs-line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+#chem-view-container .chem-pane-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 9px 12px;
+    background: linear-gradient(180deg, var(--cs-accent) 0%, var(--cs-accent-2) 100%);
+    color: #ffffff;
+    font: 600 12.5px/1.3 var(--cs-font);
+}
+#chem-view-container .chem-pane-header > span:first-child { flex: 1 1 100%; font-weight: 500; opacity: .95; }
+#chem-view-container .chem-pane-header > div { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+#chem-view-container .chem-pane-header strong { color: #ffffff; font-weight: 700; }
+#chem-view-container .chem-formula-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    color: #ffffff;
+    font: 500 11px/1.4 var(--cs-mono);
+    white-space: nowrap;
+}
+#chem-view-container .chem-props-badge { margin-left: auto; }
+#chem-view-container #btn-chem-reset-3d {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 10px !important;
+    border: 1px solid rgba(255, 255, 255, .3) !important;
+    border-radius: 7px !important;
+    background: rgba(255, 255, 255, .14) !important;
+    color: #ffffff !important;
+    font: 600 11px/1 var(--cs-font) !important;
+}
+#chem-view-container #btn-chem-reset-3d:hover { background: rgba(255, 255, 255, .24) !important; }
+
+#chem-view-container .chem-2d-svg,
+#chem-view-container .chem-3d-stage {
+    display: block;
+    width: 100%;
+    height: 520px;
+    min-height: 0;
+    background-color: var(--cs-canvas);
+    background-image: radial-gradient(circle, var(--cs-dot) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+    box-sizing: border-box;
+}
+#chem-view-container .chem-2d-svg:focus-visible,
+#chem-view-container .chem-3d-canvas:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: -2px; }
+#chem-view-container .chem-3d-stage { position: relative; }
+#chem-view-container .chem-3d-canvas { display: block; width: 100%; height: 100%; }
+#chem-view-container .chem-3d-orbit-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    color: var(--cs-muted);
+    opacity: .75;
+    pointer-events: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    #chem-view-container .chem-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+    #chem-view-container .chem-main-body { flex-direction: column; }
+    #chem-view-container .chem-left-palette.chem-palette-2col {
+        flex: none;
+        grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+        max-height: none;
+    }
+    #chem-view-container .cs-tb-sep { display: none; }
+}
+
+/* Neutralise width rules inherited from the older chem styles */
+#chem-view-container .cs-tb-group,
+#chem-view-container .cs-tb-items,
+#chem-view-container .cs-tb-items > * {
+    width: auto;
+    max-width: none;
+    flex: 0 0 auto;
+}
+#chem-view-container .cs-tb-group { width: max-content; }
+#chem-view-container .cs-input,
+#chem-view-container .cs-select {
+    width: auto;
+    max-width: none;
+    flex: 0 0 auto;
+}
+#chem-view-container #chem-smiles-input { width: 250px; }
+#chem-view-container #chem-name-input   { width: 230px; }
+#chem-view-container #chem-3d-style,
+#chem-view-container #chem-preset-select { width: 170px; }
+#chem-view-container #chem-target-cell  { width: 84px; }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>c3a4b8f1-9d2e-4f10-8a77-9b1e2d3c4e5f</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>TableLifter</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Chem Studio" />
+  <Description DefaultValue="2D Chemical Structure Editor, 3D VSEPR Modeler, NMR &amp; HELM Biopolymer Studio for Excel." />
+  <IconUrl DefaultValue="https://localhost:3000/core/assets/icon_32x32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/core/assets/icon_128x128.png" />
+  <SupportUrl DefaultValue="https://tablelifter.in" />
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/adapters/excel/taskpane.html" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabInsert">
+              <Group id="ChemStudioGroup">
+                <Label resid="GroupLabel" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon16" />
+                  <bt:Image size="32" resid="Icon32" />
+                  <bt:Image size="80" resid="Icon80" />
+                </Icon>
+                <Control xsi:type="Button" id="OpenChemStudioBtn">
+                  <Label resid="BtnLabel" />
+                  <Supertip>
+                    <Title resid="BtnLabel" />
+                    <Description resid="BtnTooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon16" />
+                    <bt:Image size="32" resid="Icon32" />
+                    <bt:Image size="80" resid="Icon80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ChemStudioTaskpane</TaskpaneId>
+                    <SourceLocation resid="TaskpaneUrl" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon16" DefaultValue="https://localhost:3000/core/assets/icon_16x16.png" />
+        <bt:Image id="Icon32" DefaultValue="https://localhost:3000/core/assets/icon_32x32.png" />
+        <bt:Image id="Icon80" DefaultValue="https://localhost:3000/core/assets/icon_128x128.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="TaskpaneUrl" DefaultValue="https://localhost:3000/adapters/excel/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel" DefaultValue="Chem Studio" />
+        <bt:String id="BtnLabel" DefaultValue="Chem Studio" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="BtnTooltip" DefaultValue="Draw 2D/3D molecules and insert structures &amp; SMILES into Excel." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

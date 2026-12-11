@@ -1,0 +1,20 @@
+{
+  "locale": [
+    "en"
+  ],
+  "service": "SHEET",
+  "modules": {
+    "widgets": [
+      {
+        "location": "sheet.rightpanel",
+        "name": "Chem Studio",
+        "url": "/core/index.html?host=zoho-sheet",
+        "logo": "/core/assets/icon_48x48.png",
+        "description": "Draw 2D/3D chemical structures, predict NMR, build HELM biopolymers, and insert molecules into Zoho Sheet."
+      }
+    ]
+  },
+  "whiteListedDomains": [
+    "https://pubchem.ncbi.nlm.nih.gov"
+  ]
+}

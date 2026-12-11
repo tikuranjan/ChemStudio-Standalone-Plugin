@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chem Studio — Standalone Chemical Structure &amp; Molecular Modeler</title>
+    <link rel="icon" type="image/png" href="assets/icon_32x32.png" />
+    <link rel="stylesheet" href="chem-studio-sample.css" />
+    <link rel="stylesheet" href="chem-studio-pro.css" />
+    <link rel="stylesheet" href="standalone.css" />
+    <!-- Optional Office.js (auto-loaded only when opened with ?host=excel) -->
+    <script>
+        if (new URLSearchParams(location.search).get('host') === 'excel') {
+            document.write('<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"><\/script>');
+        }
+    </script>
+</head>
+<body>
+    <header class="cs-shell-header">
+        <div class="cs-shell-brand">
+            <img src="assets/icon_48x48.png" alt="Chem Studio" />
+            <span class="cs-shell-title">Chem Studio</span>
+            <span id="cs-host-badge" class="cs-host-badge">Standalone Web</span>
+        </div>
+        <div class="cs-shell-actions">
+            <button type="button" id="btn-cs-theme-toggle" class="cs-shell-btn">🌙 Dark</button>
+        </div>
+    </header>
+
+    <main>
+<div id="chem-view-container" class="chem-view-container" style="display: flex;">
+    
+            <!-- Workspace Mode Switcher (Editor vs Molecules/Reactions Library & Data Table) -->
+            <div class="cs-mode-bar" role="tablist" aria-label="Chem Studio Workspace Mode" data-i18n-aria-label="ui_94a5c41578">
+                <button type="button" class="cs-mode-tab is-active" id="tab-cs-editor" role="tab" aria-selected="true" aria-controls="cs-editor-panel" data-i18n="ui_530d14a69b">2D / 3D Editor</button>
+                <button type="button" class="cs-mode-tab" id="tab-cs-library" role="tab" aria-selected="false" aria-controls="cs-library-panel" data-i18n="ui_55efb379a4">Molecules, Reactions &amp; Data Table</button>
+                <button type="button" class="cs-mode-tab" id="tab-cs-nmr" role="tab" aria-selected="false" aria-controls="cs-nmr-panel" data-i18n="ui_eb17c6a9ba">📊 ¹H / ¹³C NMR</button>
+                <button type="button" class="cs-mode-tab" id="tab-cs-helm" role="tab" aria-selected="false" aria-controls="cs-helm-panel" data-i18n="ui_041cbc4689">🧬 Biopolymers (HELM)</button>
+            </div>
+
+            <div id="cs-editor-panel" class="cs-mode-panel is-active" role="tabpanel" aria-labelledby="tab-cs-editor">
+            <!-- Top Single-Row Segmented Icon Ribbon with Popovers (v14 - ChemDraw Pill Style) -->
+            <div class="chem-top-ribbon cs-ribbon-v12 cs-ribbon-v14" role="toolbar" aria-label="Chem Studio Top Bar">
+
+                <!-- 1. Edit -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Edit</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+                                <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                            </button>
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+                                <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+                            </button>
+                        </div>
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only cs-danger-subtle" id="btn-chem-delete-sel" title="Delete Selected (Del)" aria-label="Delete Selected">
+                                <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+                            </button>
+                            <button type="button" class="cs-ibtn cs-icon-only cs-danger-subtle" id="btn-chem-clear" title="Clear Canvas" aria-label="Clear Canvas">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+                                <span class="sr-only" data-i18n="clearBtn">Clear</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Structure -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Structure</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" data-pop-target="pop-templates" title="Molecule Templates" aria-label="Molecule Templates" aria-haspopup="true" aria-expanded="false">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 3 19.5 7.5 19.5 16.5 12 21 4.5 16.5 4.5 7.5"/><circle cx="12" cy="12" r="3.5"/></svg>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover" id="pop-templates" hidden>
+                                    <div class="cs-pop-row">
+                                        <select id="chem-preset-select" class="chem-select" aria-label="Molecule Templates" style="flex:1;">
+                                            <option value="benzene">Benzene (C6H6)</option>
+                                            <option value="aspirin">Aspirin (C9H8O4)</option>
+                                            <option value="caffeine">Caffeine (C8H10N4O2)</option>
+                                            <option value="paracetamol">Paracetamol (C8H9NO2)</option>
+                                            <option value="glucose">β-D-Glucose (C6H12O6)</option>
+                                            <option value="naphthalene">Naphthalene (C10H8)</option>
+                                            <option value="cyclohexane_chair">Cyclohexane Chair (C6H12)</option>
+                                            <option value="ethanol">Ethanol (C2H5OH)</option>
+                                            <option value="water">Water (H2O)</option>
+                                            <option value="methane">Methane (CH4)</option>
+                                        </select>
+                                        <button type="button" class="chem-tool-btn primary" id="btn-chem-load-preset" data-i18n="loadBtn">Load</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" data-pop-target="pop-name-smiles" title="SMILES, Name ↔ Structure &amp; PubChem" aria-label="SMILES and Name Lookup" aria-haspopup="true" aria-expanded="false">
+                                    <svg viewBox="0 0 24 24"><path d="M4 7h12"/><path d="M4 12h9"/><path d="M4 17h6"/><circle cx="16.5" cy="15.5" r="3"/><path d="M19 18l2 2"/></svg>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover cs-pop-wide" id="pop-name-smiles" hidden>
+                                    <div class="cs-pop-title">SMILES</div>
+                                    <div class="cs-pop-row">
+                                        <input type="text" id="chem-smiles-input" class="chem-smiles-input" style="flex:1;" placeholder="e.g. c1ccccc1O, CC(=O)O" aria-label="SMILES string input">
+                                        <button type="button" class="chem-tool-btn primary" id="btn-chem-from-smiles" data-i18n="fromSmiles">From SMILES</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-copy-smiles" data-i18n="copySmiles">Copy</button>
+                                    </div>
+                                    <div class="cs-pop-title" style="margin-top:8px;">Name ↔ Structure &amp; PubChem</div>
+                                    <div class="cs-pop-row">
+                                        <input type="text" id="chem-name-input" class="chem-smiles-input" style="flex:1;" placeholder="e.g. Aspirin, Phenol, Ibuprofen" aria-label="Chemical name input">
+                                        <button type="button" class="chem-tool-btn primary" id="btn-chem-from-name">Name → Struct</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-to-name">Struct → Name</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-pubchem">PubChem</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Atoms C, N, O + Caret Popover joined in one pill -->
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only elem-btn is-on" data-chem-elem="C" title="Carbon (C)"><strong>C</strong></button>
+                            <button type="button" class="cs-ibtn cs-icon-only elem-btn" data-chem-elem="N" title="Nitrogen (N)"><strong>N</strong></button>
+                            <button type="button" class="cs-ibtn cs-icon-only elem-btn" data-chem-elem="O" title="Oxygen (O)"><strong>O</strong></button>
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-caret-btn cs-pop-trigger" data-pop-target="pop-atoms-groups" title="More Elements &amp; Functional Groups" aria-label="More Elements and Functional Groups" aria-haspopup="true" aria-expanded="false">
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover cs-pop-wide" id="pop-atoms-groups" hidden>
+                                    <div class="cs-pop-title">Elements</div>
+                                    <div class="cs-pop-grid">
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="H">H</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="S">S</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="P">P</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="F">F</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="Cl">Cl</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="Br">Br</button>
+                                        <button type="button" class="chem-tool-btn elem-btn" data-chem-elem="I">I</button>
+                                    </div>
+                                    <div class="cs-pop-title" style="margin-top:8px;">Functional Groups</div>
+                                    <div class="cs-pop-grid">
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="OH">-OH</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="COOH">-COOH</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="NH2">-NH2</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="NO2">-NO2</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="CH3">-CH3</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="CHO">-CHO</button>
+                                        <button type="button" class="chem-tool-btn grp-btn" data-chem-group="Ph">-Ph</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Style -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Style</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" data-pop-target="pop-colors" title="Atom, Bond &amp; Ring Fill Colors" aria-label="Colors and Ring Fills" aria-haspopup="true" aria-expanded="false">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r="1.2" fill="currentColor"/><circle cx="14.5" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/></svg>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover" id="pop-colors" hidden>
+                                    <div class="cs-pop-title">Atoms &amp; Bonds</div>
+                                    <div class="cs-pop-row" style="flex-wrap:wrap;gap:5px;">
+                                        <button type="button" class="chem-tool-btn is-on" data-chem-color="auto" data-i18n="auto">Auto</button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#0f172a" style="background:#0f172a;" title="Black" aria-label="Black"></button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#dc2626" style="background:#dc2626;" title="Red" aria-label="Red"></button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#2563eb" style="background:#2563eb;" title="Blue" aria-label="Blue"></button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#16a34a" style="background:#16a34a;" title="Green" aria-label="Green"></button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#7c3aed" style="background:#7c3aed;" title="Purple" aria-label="Purple"></button>
+                                        <button type="button" class="chem-swatch-btn" data-chem-color="#ea580c" style="background:#ea580c;" title="Orange" aria-label="Orange"></button>
+                                        <input type="color" id="chem-color-picker" class="chem-color-picker" value="#2563eb" title="Custom color" aria-label="Custom color picker">
+                                    </div>
+                                    <div class="cs-pop-title">Ring Fills (Fill tool)</div>
+                                    <div class="cs-pop-row" style="flex-wrap:wrap;gap:5px;">
+                                        <button type="button" class="chem-swatch-btn pastel-swatch" data-chem-color="#93c5fd" style="background:#93c5fd;" title="Pastel Blue" aria-label="Pastel Blue"></button>
+                                        <button type="button" class="chem-swatch-btn pastel-swatch" data-chem-color="#86efac" style="background:#86efac;" title="Pastel Green" aria-label="Pastel Green"></button>
+                                        <button type="button" class="chem-swatch-btn pastel-swatch" data-chem-color="#fde047" style="background:#fde047;" title="Pastel Yellow" aria-label="Pastel Yellow"></button>
+                                        <button type="button" class="chem-swatch-btn pastel-swatch" data-chem-color="#fda4af" style="background:#fda4af;" title="Pastel Rose" aria-label="Pastel Rose"></button>
+                                        <button type="button" class="chem-swatch-btn pastel-swatch" data-chem-color="#5eead4" style="background:#5eead4;" title="Pastel Teal" aria-label="Pastel Teal"></button>
+                                    </div>
+                                    <div class="cs-pop-foot">
+                                        <button type="button" class="chem-tool-btn primary" id="btn-chem-color-all" data-i18n="allBtn" title="Apply the active color to the selection, the molecule, or the whole canvas">Apply All</button>
+                                        <span class="cs-pop-hint">Pick a color, then apply it to atoms and bonds. Pastels fill rings with the Fill tool.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Object -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Object</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-clean" title="Clean &amp; Normalize 2D Geometry" aria-label="Clean 2D Geometry">
+                                <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg>
+                            </button>
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-rot-left" title="Rotate -15°" aria-label="Rotate -15°">↺</button>
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-rot-right" title="Rotate +15°" aria-label="Rotate +15°">↻</button>
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-flip" title="Flip Horizontally" aria-label="Flip Horizontally">⇄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Groups -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Groups</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-group" title="Group the selected atoms (Ctrl+G)" aria-label="Group selected atoms" disabled>
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke-dasharray="2 2"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke-dasharray="2 2"/><path d="M11 7h2M7 11v2"/></svg>
+                            </button>
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-ungroup" title="Ungroup the selected group (Ctrl+Shift+G)" aria-label="Ungroup" disabled>
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+                            </button>
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" data-pop-target="pop-groups" title="List groups: select, place in a cell, or delete" aria-label="Groups list" aria-haspopup="true" aria-expanded="false">
+                                    <span class="cs-count-pill" id="cs-group-count">0</span>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover cs-pop-wide" id="pop-groups" hidden>
+                                    <div class="cs-pop-title">Groups</div>
+                                    <div id="cs-group-list" class="cs-group-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Main Grid -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Main Grid</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" id="btn-chem-structures" data-pop-target="pop-structures" data-i18n-title="csStructuresTip" title="Select individual structures on the canvas to place in the Main Grid (if none selected, all structures are placed)" aria-label="Select structures to place" aria-haspopup="true" aria-expanded="false">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.2"/><rect x="14" y="4" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+                                    <span class="sr-only" data-i18n="csStructures">Structures</span>
+                                    <span class="cs-count-pill" id="cs-struct-count">0</span>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover cs-pop-wide" id="pop-structures" hidden>
+                                    <div class="cs-pop-title" data-i18n="csSelectStructuresTitle">Select Structures to Place</div>
+                                    <div style="display:flex;gap:6px;margin-bottom:6px;">
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-struct-all" data-i18n="csSelectAll">Select All</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-struct-none" data-i18n="csClearSel">Clear</button>
+                                    </div>
+                                    <div id="cs-struct-list" class="cs-group-list"></div>
+                                </div>
+                            </div>
+                            <button type="button" class="cs-ibtn primary" id="btn-chem-insert-grid" title="Place this chemical structure inside the active Main Grid cell (double-click cell to edit)" data-i18n-title="ui_eea3f90057">Place in Cell</button>
+                            <button type="button" class="cs-ibtn cs-toggle is-on" id="btn-chem-sync" aria-pressed="true" title="Edits go to the Main Grid cell as you draw. Click to turn sync off.">Sync: On</button>
+                        </div>
+                        <span id="cs-cell-status" class="cs-cell-status" aria-live="polite">Not linked to a cell</span>
+                    </div>
+                </div>
+
+                <!-- 7. Tools -->
+                <div class="cs-seg">
+                    <div class="cs-seg-lbl">Tools</div>
+                    <div class="cs-seg-btns">
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-to-3d" title="Sync 2D Structure to 3D Viewer" aria-label="Sync to 3D Viewer">
+                                <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+                            </button>
+                            <select id="chem-3d-style" class="chem-select" aria-label="3D Model Style" title="3D Model Style">
+                                <option value="ballstick" data-i18n="ballStick">Ball &amp; Stick</option>
+                                <option value="spacefill" data-i18n="spaceFill">Space-Filling</option>
+                                <option value="wireframe" data-i18n="wireframe">Wireframe</option>
+                            </select>
+                        </div>
+
+                        <div class="cs-pill-group">
+                            <button type="button" class="cs-ibtn cs-icon-only" id="btn-chem-trace-img" title="Load or paste a molecule image for Trace Overlay" aria-label="Trace Image Overlay">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+                            </button>
+                            <input type="file" id="chem-trace-file" accept="image/*" style="display:none;">
+
+                            <div class="cs-pop-wrap">
+                                <button type="button" class="cs-ibtn cs-pop-trigger" data-pop-target="pop-io" title="Import &amp; Export (.SVG, .PNG, .MOL, .JSON)" aria-label="Import and Export" aria-haspopup="true" aria-expanded="false">
+                                    <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                                    <span class="cs-caret" aria-hidden="true">▾</span>
+                                </button>
+                                <div class="cs-popover" id="pop-io" hidden>
+                                    <div class="cs-pop-title">Import / Export</div>
+                                    <div class="cs-pop-grid">
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-import" data-i18n="importBtn">📥 Import</button>
+                                        <button type="button" class="chem-tool-btn primary" id="btn-chem-export-json">💾 .JSON</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-export-svg">📐 SVG</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-copy-svg" data-i18n="copySvg">📋 Copy SVG</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-export-png">📷 3D PNG</button>
+                                        <button type="button" class="chem-tool-btn" id="btn-chem-export-mol">🧬 .MOL</button>
+                                    </div>
+                                    <input type="file" id="chem-import-file" accept=".mol,.sdf,.json,chemical/x-mdl-molfile,application/json" style="display:none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Main ChemDraw Split Workspace: Left Tool Palette + 2D Canvas + 3D Viewer -->
+            <!-- Chem documents: the free canvas and one tab per grid cell being edited -->
+            <div class="cs-doc-tabs" id="cs-doc-tabs" role="tablist" aria-label="Chem Studio documents"></div>
+
+            <div class="chem-main-body">
+                <!-- Left Vertical ChemDraw Tool Palette (2-Column Standard Palette) -->
+                <div class="chem-left-palette chem-palette-2col" role="toolbar" aria-label="ChemDraw Drawing Palette">
+                    <button type="button" class="chem-pal-btn" data-chem-tool="select" title="Select / Move Atoms, Bonds &amp; Rings (V)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.5 1.5L10 20 5 3z"/></svg><span data-i18n="palSelect">Select</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="lasso" title="Marquee / Group Select — Drag box to select, move, rotate, or recolor multiple atoms together (M)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5c-2.5-1-4-3-4-5.2C3 6.8 6.8 4 11.8 4c4.8 0 8.7 2.8 8.7 6.3 0 3.4-3.7 6-8.4 6-1.4 0-2.7-.2-3.8-.6"/><circle cx="7.5" cy="17.5" r="2.2"/><path d="M9.2 19l2.3 2"/></svg><span data-i18n="palGroup">Group</span></button>
+                    <button type="button" class="chem-pal-btn is-on" data-chem-tool="bond" title="Single Bond — Click atom to sprout 120° chain or drag between atoms (B)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"/></svg><span data-i18n="palSingle">Single</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="double" title="Double Bond (═) (D)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="17" x2="17" y2="4"/><line x1="7" y1="20" x2="20" y2="7"/></svg><span data-i18n="palDouble">Double</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="triple" title="Triple Bond (≡) (T)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3.5" y1="15.5" x2="15.5" y2="3.5"/><line x1="6" y1="18" x2="18" y2="6"/><line x1="8.5" y1="20.5" x2="20.5" y2="8.5"/></svg><span data-i18n="palTriple">Triple</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="chain" title="Acyclic Carbon Chain Tool — Drag to draw multi-carbon zig-zag chain"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 16 7.5 9 12 16 16.5 9 21 16"/></svg><span data-i18n="palChain">Chain</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="wedge" title="Wedged Bond (Up Stereochemistry ▲)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 19 16 4 20 8" fill="currentColor" stroke="none"/></svg><span data-i18n="palWedge">Wedge</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="hash" title="Hashed Bond (Down Stereochemistry ┄)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="18" x2="7.2" y2="19.2"/><line x1="8.5" y1="14.5" x2="10.8" y2="16.8"/><line x1="11.2" y1="10.8" x2="14.6" y2="14.2"/><line x1="14" y1="7" x2="18.4" y2="11.4"/><line x1="16.8" y1="3.6" x2="21.2" y2="8"/></svg><span data-i18n="palHash">Hash</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="bold" title="Bold Bond (Foreground / Perspective)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5" stroke-width="4.2"/></svg><span>Bold</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="wavy" title="Wavy Bond (Unspecified Stereochemistry)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 Q6 14 9 15 T14 10 T19 5"/></svg><span>Wavy</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="dative" title="Dative / Coordinate Bond (Donor → Acceptor)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="19" x2="18.5" y2="5.5"/><polyline points="13.5 5.5 19 5 18.5 10.5"/></svg><span>Coord</span></button>
+                    <div class="chem-pal-sep"></div>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="benzene" title="Benzene Ring — Click canvas to place or click an existing bond to fuse aromatic ring"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5"/><line x1="12" y1="5.8" x2="17.2" y2="8.8"/><line x1="17.2" y1="15.2" x2="12" y2="18.2"/><line x1="6.8" y1="15.2" x2="6.8" y2="8.8"/></svg><span data-i18n="palBenzene">Benzene</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="ring6" title="Cyclohexane Ring — Click canvas or click an existing bond to fuse C6 ring"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5"/></svg><span>Hex-6</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="ring5" title="Cyclopentane Ring — Click canvas or click an existing bond to fuse C5 ring"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 20 9.5 17 19.5 7 19.5 4 9.5"/></svg><span>Pent-5</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="chair" title="Cyclohexane Chair Conformer"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 15 9 10 16 12 21 7 15 12 8 10" stroke="none"/><polyline points="3 15 9 10 16 12 21 8 15 15 8 13 3 15"/></svg><span data-i18n="palChair">Chair</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="ring4" title="Cyclobutane Ring (C4)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg><span>Quad-4</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="ring3" title="Cyclopropane Ring (C3)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 4 20 19 4 19"/></svg><span>Tri-3</span></button>
+                    <div class="chem-pal-sep"></div>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="charge_plus" title="Formal Positive Charge (+1) — Click any atom to increment charge"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg><span>+ Chg</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="charge_minus" title="Formal Negative Charge (-1) — Click any atom to decrement charge"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg><span>- Chg</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="radical" title="Unpaired Radical Electron (•) — Click any atom to toggle radical dot"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 2.5"/></svg><span data-i18n="palRadical">Radical</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="ring_fill" title="Ring Fill Shading — Click any atom in a ring to shade with active color"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5" fill="currentColor" fill-opacity="0.22"/></svg><span data-i18n="palFill">Fill</span></button>
+                    <div class="chem-pal-sep"></div>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="rxn_arrow" title="Reaction Arrow (Reactant → Product)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="14 7 19.5 12 14 17"/></svg><span>Rxn →</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="eq_arrow" title="Equilibrium Arrow (⇌)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="9.5" x2="19" y2="9.5"/><polyline points="15 6 19.5 9.5"/><line x1="20" y1="14.5" x2="5" y2="14.5"/><polyline points="9 18 4.5 14.5"/></svg><span data-i18n="palEquil">Equil</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="curve_arrow" title="Curved Electron-Pushing Arrow — Drag from lone pair/bond to target atom"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17C5 9.5 10.5 6 18 8"/><polyline points="14.5 4.8 18.8 8.2 14 11"/></svg><span>e⁻ Flow</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="bracket" title="Polymer / Repeat Brackets [ ... ]n — Drag box around repeating unit"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 5 5 5 19 9 19"/><polyline points="15 5 19 5 19 19 15 19"/></svg><span data-i18n="palBracket">Bracket</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="plus" title="Reaction Plus Sign (+)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span data-i18n="palPlus">Plus</span></button>
+                    <button type="button" class="chem-pal-btn" data-chem-tool="text" title="Custom Text / Reagent Label"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 7 5 5 19 5 19 7"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/></svg><span data-i18n="palLabel">Label</span></button>
+                    <button type="button" class="chem-pal-btn danger" data-chem-tool="erase" title="Eraser — Click any atom, bond, ring fill, or annotation to delete (E)"><svg class="chem-pal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 19H9l-5-5 9-9 7 7-5 7z"/><line x1="11" y1="7" x2="18" y2="14"/></svg><span data-i18n="palErase">Erase</span></button>
+                </div>
+
+                <!-- Center & Right Split Panes -->
+                <div class="chem-workspace">
+                    <div class="chem-pane">
+                        <div class="chem-pane-header">
+                            <span id="chem-tool-hint">Mode: <strong>Single Bond</strong> — Click canvas to place atom, click atom to sprout 120° bond, click bond to cycle order</span>
+                            <span id="chem-formula-badge" class="chem-formula-badge" aria-live="polite">Formula: C6H6 · Exact Mass: 78.0470 · MW: 78.11</span>
+                            <span id="chem-props-badge" class="chem-formula-badge chem-props-badge" title="Estimated Physicochemical Descriptors">cLogP: 1.69 · TPSA: 0.0 Å² · HBD: 0 · HBA: 0</span>
+                        </div>
+                        <div id="cs-trace-bar" class="cs-trace-bar" hidden role="region" aria-label="Trace Overlay Controls">
+                            <span class="cs-trace-title">🖼️ Trace Overlay</span>
+                            <label for="cs-trace-opacity">Opacity: <strong id="cs-trace-opacity-val">40%</strong></label>
+                            <input type="range" id="cs-trace-opacity" min="0" max="90" step="5" value="40">
+                            <label for="cs-trace-scale">Scale: <strong id="cs-trace-scale-val">100%</strong></label>
+                            <input type="range" id="cs-trace-scale" min="40" max="180" step="5" value="100">
+                            <button type="button" class="chem-tool-btn danger" id="btn-cs-clear-trace" title="Remove trace image">✕ Clear</button>
+                        </div>
+                        <svg id="chem-2d-svg" class="chem-2d-svg" viewBox="0 0 680 460" preserveAspectRatio="xMidYMid meet" role="application" tabindex="0" aria-label="2D Chemical Structure Editor. Press Tab to focus, bracket keys to cycle atoms, arrow keys to move selected atom, Enter to rename, Delete to remove."></svg>
+                    </div>
+                    <div class="chem-pane">
+                        <div class="chem-pane-header">
+                            <span data-i18n="model3dHeader">3D Molecular Model (Drag to rotate · Scroll to zoom · Auto-syncs with 2D edits)</span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <span id="chem-3d-stats" class="chem-formula-badge">3D VSEPR · CPK Colors</span>
+                                <button type="button" class="chem-tool-btn" id="btn-chem-reset-3d" title="Reset 3D camera angle and zoom" style="min-height:22px;padding:1px 7px;font-size:10.5px;">↺ Reset 3D</button>
+                            </div>
+                        </div>
+                        <div class="chem-3d-stage">
+                            <canvas id="chem-3d-canvas" class="chem-3d-canvas" width="680" height="460" role="img" tabindex="0" aria-label="3D Molecular Modeling Canvas. Use arrow keys to rotate and plus or minus keys to zoom."></canvas>
+                            <div class="chem-3d-orbit-badge" aria-hidden="true">
+                                <svg viewBox="0 0 40 40" width="38" height="38">
+                                    <path d="M9 14 A13 13 0 0 1 31 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <polyline points="28 10 31.5 14.5 26.5 15.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M31 26 A13 13 0 0 1 9 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <polyline points="12 30 8.5 25.5 13.5 24.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <text x="20" y="21.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">3D</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+
+            <!-- Molecules, Reactions & Structure-Property Table View -->
+            <div id="cs-library-panel" class="cs-mode-panel" role="tabpanel" aria-labelledby="tab-cs-library" hidden>
+                <div class="cs-lib-grid">
+                    <section class="cs-lib-card-box" aria-label="Molecules Gallery" data-i18n-aria-label="ui_3a68218f36">
+                        <div class="cs-lib-box-hdr">
+                            <span data-i18n="ui_e62053fd29">Molecules</span>
+                            <span class="cs-lib-badge" id="cs-mol-count">10</span>
+                        </div>
+                        <div id="cs-molecules-gallery" class="cs-gallery-grid"></div>
+                    </section>
+
+                    <div class="cs-lib-right-col">
+                        <section class="cs-lib-card-box" aria-label="Reactions Gallery" data-i18n-aria-label="ui_f02f7eee2e">
+                            <div class="cs-lib-box-hdr">
+                                <span data-i18n="ui_16d1d6a2b0">Reactions</span>
+                                <span class="cs-lib-badge">4</span>
+                            </div>
+                            <div id="cs-reactions-gallery" class="cs-rxn-grid"></div>
+                        </section>
+
+                        <section class="cs-lib-card-box cs-table-box" aria-label="Structure Property Data Table and SAR Explorer" data-i18n-aria-label="ui_33060dd667">
+                            <div class="cs-lib-box-hdr">
+                                <span data-i18n="ui_733082adcb">Structure &amp; Property Table (SAR Explorer)</span>
+                                <div class="cs-table-actions">
+                                    <button type="button" class="chem-tool-btn primary" id="btn-cs-add-row" data-i18n="ui_1da14a428a">+ Add Current</button>
+                                    <button type="button" class="chem-tool-btn" id="btn-cs-import-sdf" title="Import multi-compound SDfile (.sdf / .mol) into table" data-i18n-title="ui_a9ac671e75">📥 Import .SDF</button>
+                                    <input type="file" id="cs-sdf-file-input" accept=".sdf,.mol,chemical/x-mdl-sdfile,chemical/x-mdl-molfile" style="display:none;">
+                                    <button type="button" class="chem-tool-btn" id="btn-cs-seed-sar" title="Load sample SAR dataset into table" data-i18n-title="ui_a833b237f5">🧪 Sample SAR</button>
+                                    <button type="button" class="chem-tool-btn" id="btn-cs-export-csv" data-i18n="ui_5755f9ac0a">Export CSV</button>
+                                    <button type="button" class="chem-tool-btn danger" id="btn-cs-clear-table" data-i18n="clearBtn">Clear</button>
+                                </div>
+                            </div>
+
+                            <!-- Live Property Filter Sliders & Substructure Search -->
+                            <div class="cs-sar-filter-bar" role="region" aria-label="SAR Property Filters" data-i18n-aria-label="ui_1f0a3b8dfb">
+                                <div class="cs-sar-search-wrap">
+                                    <label for="cs-sar-search" class="chem-group-label" data-i18n="ui_6b7e645ef3">Search:</label>
+                                    <input type="text" id="cs-sar-search" class="chem-smiles-input" placeholder="Formula / SMILES..." aria-label="Filter compounds by Formula, SMILES, or name" data-i18n-placeholder="ui_e747cf1d77">
+                                </div>
+                                <div class="cs-sar-slider-group">
+                                    <label for="cs-filter-mw">Max MW: <strong id="cs-filter-mw-val">600</strong></label>
+                                    <input type="range" id="cs-filter-mw" min="50" max="600" step="10" value="600">
+                                </div>
+                                <div class="cs-sar-slider-group">
+                                    <label for="cs-filter-logp">Max cLogP: <strong id="cs-filter-logp-val">6.0</strong></label>
+                                    <input type="range" id="cs-filter-logp" min="-3" max="6" step="0.2" value="6">
+                                </div>
+                                <div class="cs-sar-slider-group">
+                                    <label for="cs-filter-tpsa">Max TPSA: <strong id="cs-filter-tpsa-val">200</strong></label>
+                                    <input type="range" id="cs-filter-tpsa" min="0" max="200" step="5" value="200">
+                                </div>
+                                <button type="button" class="chem-tool-btn" id="btn-cs-reset-filters" title="Reset all SAR filters" data-i18n-title="ui_352c862a48">↺ Reset</button>
+                            </div>
+
+                            <!-- Split Table + Interactive SAR Scatter Plot -->
+                            <div class="cs-sar-split">
+                                <div class="cs-table-scroll">
+                                    <table class="cs-prop-table" id="cs-prop-table">
+                                        <thead>
+                                            <tr>
+                                                <th data-i18n="catStructure">Structure</th>
+                                                <th>Formula</th>
+                                                <th>MW</th>
+                                                <th data-i18n="ui_74865f5b77">Exact Mass</th>
+                                                <th>cLogP</th>
+                                                <th>TPSA</th>
+                                                <th>SMILES</th>
+                                                <th data-i18n="ui_97c89a4d66">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="cs-prop-tbody"></tbody>
+                                    </table>
+                                </div>
+                                <div class="cs-sar-plot-box" aria-label="Interactive SAR Scatter Plot" data-i18n-aria-label="ui_2ed4b0baae">
+                                    <div class="cs-sar-plot-hdr">
+                                        <span data-i18n="ui_8c91cf3de7">SAR Scatter Plot</span>
+                                        <div class="cs-sar-axes">
+                                            <label for="cs-sar-x">X:</label>
+                                            <select id="cs-sar-x" class="chem-select" aria-label="Scatter plot X axis" data-i18n-aria-label="ui_a208d22d94">
+                                                <option value="logP" selected>cLogP</option>
+                                                <option value="mw">MW</option>
+                                                <option value="tpsa">TPSA</option>
+                                                <option value="exactMass" data-i18n="ui_74865f5b77">Exact Mass</option>
+                                            </select>
+                                            <label for="cs-sar-y">Y:</label>
+                                            <select id="cs-sar-y" class="chem-select" aria-label="Scatter plot Y axis" data-i18n-aria-label="ui_94e2b711c5">
+                                                <option value="mw" selected>MW</option>
+                                                <option value="tpsa">TPSA</option>
+                                                <option value="logP">cLogP</option>
+                                                <option value="exactMass" data-i18n="ui_74865f5b77">Exact Mass</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <svg id="cs-sar-svg" class="cs-sar-svg" viewBox="0 0 340 210" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive SAR Scatter Plot. Click any point to highlight or load compound into editor." data-i18n-aria-label="ui_3bce3cf37d"></svg>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1H / 13C NMR Spectrum Predictor Panel -->
+            <div id="cs-nmr-panel" class="cs-mode-panel" role="tabpanel" aria-labelledby="tab-cs-nmr" hidden>
+                <div class="cs-lib-card-box cs-nmr-card">
+                    <div class="cs-lib-box-hdr">
+                        <span data-i18n="ui_52895bd0e1">Estimated ¹H &amp; ¹³C NMR Spectrum Predictor</span>
+                        <div class="cs-table-actions">
+                            <button type="button" class="chem-tool-btn is-on" id="btn-nmr-h1" aria-pressed="true">¹H NMR (0–12 ppm)</button>
+                            <button type="button" class="chem-tool-btn" id="btn-nmr-c13" aria-pressed="false">¹³C NMR (0–220 ppm)</button>
+                            <button type="button" class="chem-tool-btn primary" id="btn-nmr-refresh" data-i18n="ui_a2d09e0325">🔄 Predict from 2D</button>
+                            <button type="button" class="chem-tool-btn" id="btn-nmr-export-svg" data-i18n="ui_ea1d6e4377">📐 Export SVG</button>
+                        </div>
+                    </div>
+                    <div class="cs-nmr-body">
+                        <div class="cs-nmr-svg-wrap">
+                            <svg id="cs-nmr-svg" class="cs-nmr-svg" viewBox="0 0 820 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Predicted NMR Spectrum" data-i18n-aria-label="ui_05585a327a"></svg>
+                        </div>
+                        <div class="cs-table-scroll">
+                            <table class="cs-prop-table" id="cs-nmr-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="ui_2abf9592ab">Peak #</th>
+                                        <th data-i18n="ui_03a1a1ac57">Shift δ (ppm)</th>
+                                        <th data-i18n="ui_05862e2b5f">Nucleus</th>
+                                        <th data-i18n="ui_b9c208e5b1">Integration / Count</th>
+                                        <th data-i18n="ui_3a9a991a3b">Multiplicity</th>
+                                        <th data-i18n="ui_dc0e7fff48">Environment / Assignment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cs-nmr-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HELM Biopolymer Builder Panel -->
+            <div id="cs-helm-panel" class="cs-mode-panel" role="tabpanel" aria-labelledby="tab-cs-helm" hidden>
+                <div class="cs-lib-card-box cs-helm-card">
+                    <div class="cs-lib-box-hdr">
+                        <span data-i18n="ui_85acd7d637">HELM Biopolymer &amp; Sequence Builder</span>
+                        <div class="cs-table-actions">
+                            <select id="cs-helm-type" class="chem-select" aria-label="Biopolymer Type" data-i18n-aria-label="ui_56903ecfc2">
+                                <option value="PEPTIDE1">Peptide (PEPTIDE1)</option>
+                                <option value="RNA1">RNA / Oligo (RNA1)</option>
+                            </select>
+                            <select id="cs-helm-preset" class="chem-select" aria-label="Biopolymer Presets" data-i18n-aria-label="ui_1ed3de102c">
+                                <option value="PEPTIDE1{A.L.A.P.Y.I}$$$$">Hexapeptide (ALAPYI)</option>
+                                <option value="PEPTIDE1{G.P.R.G.D.S.F.V}$$$$" data-i18n="ui_820887754e">RGD Peptide Motif</option>
+                                <option value="RNA1{R(A)P.R(U)P.R(G)P.R(C)P.R(G)P.R(A)P.R(U)P.R(C)}$$$$">RNA Octamer (AUGCGAUC)</option>
+                            </select>
+                            <button type="button" class="chem-tool-btn" id="btn-helm-load-preset" data-i18n="cs_loadBtn">⬇ Load</button>
+                            <button type="button" class="chem-tool-btn" id="btn-helm-copy" data-i18n="ui_52be33f6a5">📋 Copy HELM</button>
+                            <button type="button" class="chem-tool-btn" id="btn-helm-export-svg" data-i18n="ui_ea1d6e4377">📐 Export SVG</button>
+                            <button type="button" class="chem-tool-btn danger" id="btn-helm-clear" data-i18n="cs_clearBtn">🗑 Clear</button>
+                        </div>
+                    </div>
+                    <div class="cs-helm-toolbar">
+                        <label for="cs-helm-input" class="chem-group-label">HELM:</label>
+                        <input type="text" id="cs-helm-input" class="chem-smiles-input cs-helm-input" value="PEPTIDE1{A.L.A.P.Y.I}$$$$" aria-label="HELM Notation Input" data-i18n-aria-label="ui_5a8c3ac16b">
+                        <button type="button" class="chem-tool-btn primary" id="btn-helm-render" data-i18n="ui_7dbff49414">⚡ Render HELM</button>
+                        <span id="cs-helm-stats" class="chem-formula-badge cs-helm-stats">6 Monomers · MW: 632.75 Da</span>
+                    </div>
+                    <div id="cs-helm-monomer-bar" class="cs-helm-monomer-bar" role="toolbar" aria-label="Monomer Quick-Add Palette" data-i18n-aria-label="ui_2a8ab5c6a8"></div>
+                    <div class="cs-helm-canvas-wrap">
+                        <svg id="cs-helm-svg" class="cs-helm-svg" viewBox="0 0 820 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="HELM Biopolymer Sequence Diagram" data-i18n-aria-label="ui_3bc627130b"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="i18n-shim.js"></script>
+    <script src="host-bridge.js"></script>
+    <script src="chem-studio-ui.js"></script>
+    <script src="chem-studio.js"></script>
+</body>
+</html>

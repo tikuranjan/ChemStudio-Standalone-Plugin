@@ -1,0 +1,1795 @@
+/* Chem Studio — sample design (ribbon, palette, panes), scoped to #chem-view-container.
+   Generated from the supplied styles.css; only chem/cs rules are kept. */
+body #chem-view-container .cs-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+}
+body.tl-dark #chem-view-container .cs-app-header {
+  background: #0f172a;
+  border-bottom-color: #334155;
+}
+body #chem-view-container .cs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body #chem-view-container .cs-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+body #chem-view-container .cs-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-right: 8px;
+}
+body.tl-dark #chem-view-container .cs-title {
+  color: #93c5fd;
+}
+body #chem-view-container .cs-sub {
+  font-size: 12px;
+  color: #64748b;
+}
+body.tl-dark #chem-view-container .cs-sub {
+  color: #94a3b8;
+}
+body #chem-view-container .cs-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body #chem-view-container .cs-shortcut-hint {
+  font-size: 11px;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+body.tl-dark #chem-view-container .cs-shortcut-hint {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+body #chem-view-container .cs-main-shell {
+  padding: 10px 14px;
+  height: calc(100vh - 46px);
+  display: flex;
+  flex-direction: column;
+}
+body #chem-view-container .cs-main-shell #chem-view-container {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+body #chem-view-container .cs-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 99999;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+body #chem-view-container .cs-toast.is-error {
+  background: #b91c1c;
+}
+body #chem-view-container .cs-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+body #chem-view-container #chem-view-container.chem-view-container {
+    display: none;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    gap: 8px;
+    padding: 4px 0;
+    box-sizing: border-box;
+}
+body #chem-view-container .chem-top-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+body #chem-view-container .chem-ribbon-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+body #chem-view-container .chem-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-right: 2px;
+}
+body #chem-view-container .chem-tool-btn {
+    min-height: 26px;
+    padding: 3px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+body #chem-view-container .chem-tool-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+body #chem-view-container .chem-tool-btn.is-on {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+body #chem-view-container .chem-tool-btn.primary {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    font-weight: 700;
+}
+body #chem-view-container .chem-tool-btn.primary:hover {
+    background: #1d4ed8;
+}
+body #chem-view-container .chem-tool-btn.danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+body #chem-view-container .chem-select {
+    height: 26px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11px;
+    padding: 0 6px;
+}
+body #chem-view-container .chem-main-body {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 360px;
+}
+body #chem-view-container .chem-left-palette {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 58px;
+    flex: 0 0 58px;
+    padding: 6px 4px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow-y: auto;
+}
+body #chem-view-container .chem-pal-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-height: 36px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.1;
+    cursor: pointer;
+}
+body #chem-view-container .chem-pal-btn span {
+    font-size: 9px;
+    font-weight: 600;
+    margin-top: 1px;
+    color: #475569;
+}
+body #chem-view-container .chem-pal-btn:hover {
+    background: #e2e8f0;
+}
+body #chem-view-container .chem-pal-btn.is-on {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+body #chem-view-container .chem-pal-btn.is-on span {
+    color: #1d4ed8;
+}
+body #chem-view-container .chem-pal-btn.danger:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+body #chem-view-container .chem-pal-sep {
+    width: 36px;
+    height: 1px;
+    background: #cbd5e1;
+    margin: 2px 0;
+}
+body #chem-view-container .chem-workspace {
+    display: grid;
+    grid-template-columns: minmax(340px, 1.15fr) minmax(300px, 0.85fr);
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 360px;
+}
+@media (max-width: 960px) {
+body #chem-view-container .chem-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+body #chem-view-container .chem-pane {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    overflow: hidden;
+    min-height: 340px;
+}
+body #chem-view-container .chem-pane-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+}
+body #chem-view-container .chem-formula-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 11px;
+    white-space: nowrap;
+}
+body #chem-view-container .chem-2d-svg {
+    width: 100%;
+    height: 430px;
+    flex: 1 1 auto;
+    display: block;
+    background-color: #ffffff;
+    background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+    background-size: 18px 18px;
+    cursor: crosshair;
+    user-select: none;
+}
+body #chem-view-container .chem-3d-canvas {
+    width: 100%;
+    height: 430px;
+    flex: 1 1 auto;
+    display: block;
+    background-color: #ffffff;
+    background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+    background-size: 18px 18px;
+    cursor: grab;
+}
+body #chem-view-container .chem-3d-canvas:active {
+    cursor: grabbing;
+}
+body.tl-dark #chem-view-container .chem-top-ribbon,
+body.tl-dark #chem-view-container .chem-left-palette,
+body.tl-dark #chem-view-container .chem-pane {
+    background: #1e293b;
+    border-color: #475569;
+}
+body.tl-dark #chem-view-container .chem-pane-header {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+body.tl-dark #chem-view-container .chem-tool-btn,
+body.tl-dark #chem-view-container .chem-select,
+body.tl-dark #chem-view-container .chem-pal-btn {
+    background: #0f172a;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+body.tl-dark #chem-view-container .chem-pal-btn span {
+    color: #94a3b8;
+}
+body.tl-dark #chem-view-container .chem-2d-svg,
+body.tl-dark #chem-view-container .chem-3d-canvas {
+    background-color: #0f172a;
+    background-image: radial-gradient(#334155 1px, transparent 1px);
+}
+body #chem-view-container .chem-swatch-btn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+body #chem-view-container .chem-swatch-btn:hover {
+    transform: scale(1.15);
+}
+body #chem-view-container .chem-swatch-btn.is-on {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px #93c5fd;
+    transform: scale(1.12);
+}
+body #chem-view-container .chem-color-picker {
+    width: 26px;
+    height: 24px;
+    padding: 1px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+}
+body.tl-dark #chem-view-container .chem-swatch-btn {
+    border-color: #64748b;
+}
+body.tl-dark #chem-view-container .chem-swatch-btn.is-on {
+    border-color: #ffffff;
+}
+body.tl-dark #chem-view-container .chem-color-picker {
+    background: #0f172a;
+    border-color: #475569;
+}
+body #chem-view-container .chem-left-palette.chem-palette-2col {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    gap: 3px;
+    width: 96px !important;
+    flex: 0 0 96px !important;
+    padding: 6px 4px;
+}
+body #chem-view-container .chem-left-palette.chem-palette-2col .chem-pal-btn {
+    width: 42px;
+    min-height: 34px;
+    padding: 2px 1px;
+}
+body #chem-view-container .chem-left-palette.chem-palette-2col .chem-pal-sep {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 2px 0;
+}
+body #chem-view-container .chem-smiles-input {
+    width: 145px;
+    height: 26px;
+    padding: 0 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body #chem-view-container .chem-smiles-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+body #chem-view-container .chem-props-badge {
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+    border: 1px solid #a7f3d0;
+}
+body.tl-dark #chem-view-container .chem-smiles-input {
+    background: #0f172a;
+    border-color: #475569;
+    color: #f8fafc;
+}
+body.tl-dark #chem-view-container .chem-props-badge {
+    background: #064e3b !important;
+    color: #d1fae5 !important;
+    border-color: #059669;
+}
+body #chem-view-container .chem-tool-btn:focus-visible,
+body #chem-view-container .chem-pal-btn:focus-visible,
+body #chem-view-container .chem-swatch-btn:focus-visible,
+body #chem-view-container .chem-select:focus-visible,
+body #chem-view-container .chem-color-picker:focus-visible,
+body #chem-view-container .chem-2d-svg:focus-visible,
+body #chem-view-container .chem-3d-canvas:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+body.tl-dark #chem-view-container .chem-tool-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-pal-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-swatch-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-select:focus-visible,
+body.tl-dark #chem-view-container .chem-color-picker:focus-visible,
+body.tl-dark #chem-view-container .chem-2d-svg:focus-visible,
+body.tl-dark #chem-view-container .chem-3d-canvas:focus-visible {
+    outline-color: #60a5fa;
+}
+body #chem-view-container .chem-pal-btn span {
+    font-size: 10.5px;
+    line-height: 1.15;
+}
+body #chem-view-container .cs-app-header {
+    background: linear-gradient(90deg, #0d4f52 0%, #0f6b6c 100%);
+    border-bottom: 1px solid #0b4144;
+    padding: 9px 18px;
+    box-shadow: 0 2px 10px rgba(13, 79, 82, 0.18);
+}
+body.tl-dark #chem-view-container .cs-app-header {
+    background: linear-gradient(90deg, #092c2e 0%, #0d4244 100%);
+    border-bottom-color: #164e52;
+}
+body #chem-view-container .cs-title {
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+body.tl-dark #chem-view-container .cs-title {
+    color: #ccfbf1;
+}
+body #chem-view-container .cs-sub {
+    color: rgba(255, 255, 255, 0.82);
+}
+body.tl-dark #chem-view-container .cs-sub {
+    color: #99f6e4;
+}
+body #chem-view-container .cs-shortcut-hint {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #f0fdfa;
+}
+body #chem-view-container .cs-app-header .chem-select,
+body #chem-view-container .cs-app-header .chem-tool-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+body #chem-view-container .cs-app-header .chem-select option {
+    background: #0f4c4f;
+    color: #ffffff;
+}
+body #chem-view-container .cs-app-header .chem-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+body #chem-view-container .chem-top-ribbon,
+body #chem-view-container .chem-left-palette,
+body #chem-view-container .chem-pane {
+    background: #ffffff;
+    border: 1px solid #d5e2e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.055);
+}
+body #chem-view-container .chem-pane-header {
+    background: linear-gradient(90deg, #0f5e5e 0%, #116d6e 100%);
+    color: #ffffff;
+    border-bottom: none;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.01em;
+}
+body #chem-view-container .chem-pane-header strong {
+    color: #99f6e4;
+}
+body #chem-view-container .chem-formula-badge {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+}
+body #chem-view-container .chem-props-badge {
+    background: rgba(20, 184, 166, 0.26) !important;
+    color: #f0fdfa !important;
+    border: 1px solid rgba(153, 246, 228, 0.4) !important;
+}
+body #chem-view-container .chem-tool-btn.is-on,
+body #chem-view-container .chem-pal-btn.is-on {
+    background: #ccfbf1;
+    border-color: #0d9488;
+    color: #0f5e5e;
+}
+body #chem-view-container .chem-pal-btn.is-on span {
+    color: #0f5e5e;
+}
+body #chem-view-container .chem-tool-btn.primary {
+    background: #0f6b6c;
+    border-color: #0d5859;
+    color: #ffffff;
+}
+body #chem-view-container .chem-tool-btn.primary:hover {
+    background: #0d5859;
+}
+body #chem-view-container .chem-pal-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    display: block;
+}
+body #chem-view-container .chem-left-palette.chem-palette-2col .chem-pal-btn {
+    min-height: 38px;
+    gap: 2px;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+body #chem-view-container .chem-swatch-divider {
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    background: #cbd5e1;
+    margin: 0 3px;
+}
+body #chem-view-container .chem-swatch-btn.pastel-swatch {
+    border-color: #94a3b8;
+}
+body #chem-view-container .chem-3d-stage {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+}
+body #chem-view-container .chem-3d-orbit-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    color: #0f5e5e;
+    opacity: 0.62;
+    pointer-events: none;
+    user-select: none;
+}
+body.tl-dark #chem-view-container .chem-3d-orbit-badge {
+    color: #5eead4;
+    opacity: 0.65;
+}
+body.tl-dark #chem-view-container .chem-top-ribbon,
+body.tl-dark #chem-view-container .chem-left-palette,
+body.tl-dark #chem-view-container .chem-pane {
+    background: #0f1f24;
+    border-color: #1e3a40;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+body.tl-dark #chem-view-container .chem-pane-header {
+    background: linear-gradient(90deg, #0b3c3e 0%, #0f4e50 100%);
+    color: #f0fdfa;
+}
+body.tl-dark #chem-view-container .chem-tool-btn.is-on,
+body.tl-dark #chem-view-container .chem-pal-btn.is-on {
+    background: #134e4a;
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+}
+body.tl-dark #chem-view-container .chem-pal-btn.is-on span {
+    color: #ccfbf1;
+}
+body.tl-dark #chem-view-container .chem-2d-svg,
+body.tl-dark #chem-view-container .chem-3d-canvas {
+    background-color: #0b161a;
+    background-image: radial-gradient(#1e3a40 1px, transparent 1px);
+}
+body #chem-view-container .chem-tool-btn:focus-visible,
+body #chem-view-container .chem-pal-btn:focus-visible,
+body #chem-view-container .chem-swatch-btn:focus-visible,
+body #chem-view-container .chem-select:focus-visible,
+body #chem-view-container .chem-color-picker:focus-visible,
+body #chem-view-container .chem-2d-svg:focus-visible,
+body #chem-view-container .chem-3d-canvas:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+}
+body.tl-dark #chem-view-container .chem-tool-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-pal-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-swatch-btn:focus-visible,
+body.tl-dark #chem-view-container .chem-select:focus-visible,
+body.tl-dark #chem-view-container .chem-color-picker:focus-visible,
+body.tl-dark #chem-view-container .chem-2d-svg:focus-visible,
+body.tl-dark #chem-view-container .chem-3d-canvas:focus-visible {
+    outline-color: #5eead4;
+}
+body #chem-view-container .cs-mode-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+body #chem-view-container .cs-mode-tab {
+    padding: 5px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+body #chem-view-container .cs-mode-tab:hover {
+    background: #f0fdfa;
+    border-color: #0d9488;
+}
+body #chem-view-container .cs-mode-tab.is-active {
+    background: #0f6b6c;
+    border-color: #0d5859;
+    color: #ffffff;
+}
+body #chem-view-container .cs-mode-tab:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+}
+body #chem-view-container .cs-mode-panel {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+body #chem-view-container .cs-mode-panel.is-active {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+body #chem-view-container .cs-lib-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.05fr) minmax(380px, 1.25fr);
+    gap: 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+@media (max-width: 980px) {
+body #chem-view-container .cs-lib-grid {
+        grid-template-columns: 1fr;
+    }
+}
+body #chem-view-container .cs-lib-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+}
+body #chem-view-container .cs-lib-card-box {
+    background: #ffffff;
+    border: 1px solid #d5e2e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.055);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+body #chem-view-container .cs-table-box {
+    flex: 1 1 auto;
+    min-height: 210px;
+}
+body #chem-view-container .cs-lib-box-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, #0f5e5e 0%, #116d6e 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+body #chem-view-container .cs-lib-badge {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+body #chem-view-container .cs-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+body #chem-view-container .cs-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 8px;
+    padding: 10px;
+    overflow-y: auto;
+}
+body #chem-view-container .cs-mol-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+body #chem-view-container .cs-mol-card:hover {
+    transform: translateY(-2px);
+    border-color: #0d9488;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
+}
+body #chem-view-container .cs-mol-card:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+}
+body #chem-view-container .cs-mol-thumb {
+    width: 100%;
+    height: 76px;
+    background: #ffffff;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+}
+body #chem-view-container .cs-mol-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+body #chem-view-container .cs-mol-formula {
+    font-size: 10px;
+    font-weight: 600;
+    color: #0f5e5e;
+    background: #ccfbf1;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+body #chem-view-container .cs-rxn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px;
+}
+body #chem-view-container .cs-rxn-card {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+body #chem-view-container .cs-rxn-card:hover {
+    background: #f0fdfa;
+    border-color: #0d9488;
+}
+body #chem-view-container .cs-rxn-card:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+}
+body #chem-view-container .cs-rxn-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f5e5e;
+}
+body #chem-view-container .cs-rxn-sub {
+    font-size: 10.5px;
+    color: #475569;
+    margin-top: 2px;
+}
+body #chem-view-container .cs-table-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 6px 10px;
+}
+body #chem-view-container .cs-prop-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+body #chem-view-container .cs-prop-table th,
+body #chem-view-container .cs-prop-table td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: middle;
+}
+body #chem-view-container .cs-prop-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+}
+body #chem-view-container .cs-td-thumb {
+    width: 84px;
+    background: #ffffff;
+}
+body #chem-view-container .cs-td-smiles code {
+    font-size: 10.5px;
+    word-break: break-all;
+}
+body #chem-view-container .cs-table-empty {
+    text-align: center !important;
+    color: #64748b;
+    padding: 18px !important;
+}
+body.tl-dark #chem-view-container .cs-mode-tab {
+    background: #0f1f24;
+    border-color: #1e3a40;
+    color: #e2e8f0;
+}
+body.tl-dark #chem-view-container .cs-mode-tab.is-active {
+    background: #0d9488;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .cs-lib-card-box,
+body.tl-dark #chem-view-container .cs-mol-card,
+body.tl-dark #chem-view-container .cs-rxn-card {
+    background: #0f1f24;
+    border-color: #1e3a40;
+    color: #f1f5f9;
+}
+body.tl-dark #chem-view-container .cs-mol-thumb,
+body.tl-dark #chem-view-container .cs-td-thumb {
+    background: #ffffff;
+    border-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .cs-mol-name,
+body.tl-dark #chem-view-container .cs-prop-table th {
+    background: #13282e;
+    color: #f1f5f9;
+    border-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .cs-prop-table td {
+    border-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .cs-rxn-title {
+    color: #5eead4;
+}
+body.tl-dark #chem-view-container .cs-rxn-sub {
+    color: #94a3b8;
+}
+body #chem-view-container .cs-nmr-card,
+body #chem-view-container .cs-helm-card {
+    flex: 1 1 auto;
+    min-height: 400px;
+}
+body #chem-view-container .cs-nmr-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+body #chem-view-container .cs-nmr-svg-wrap,
+body #chem-view-container .cs-helm-canvas-wrap {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px;
+}
+body #chem-view-container .cs-nmr-svg,
+body #chem-view-container .cs-helm-svg {
+    width: 100%;
+    height: 250px;
+    display: block;
+}
+body #chem-view-container .cs-helm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+body #chem-view-container .cs-helm-input {
+    width: 310px !important;
+    max-width: 100%;
+}
+body #chem-view-container .cs-helm-stats {
+    background: #ccfbf1 !important;
+    color: #0f5e5e !important;
+    border: 1px solid #5eead4 !important;
+}
+body #chem-view-container .cs-helm-monomer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+body #chem-view-container .cs-mono-btn {
+    min-width: 30px;
+    font-weight: 800;
+}
+body #chem-view-container .cs-helm-canvas-wrap {
+    margin: 10px;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+}
+body.tl-dark #chem-view-container .cs-nmr-svg-wrap,
+body.tl-dark #chem-view-container .cs-helm-canvas-wrap,
+body.tl-dark #chem-view-container .cs-helm-toolbar,
+body.tl-dark #chem-view-container .cs-helm-monomer-bar {
+    background: #0b161a;
+    border-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .chem-group-label {
+    color: #cbd5e1;
+}
+body.tl-dark #chem-view-container .chem-smiles-input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+body.tl-dark #chem-view-container .chem-tool-btn:hover {
+    background: #162f36;
+    border-color: #2dd4bf;
+}
+body.tl-dark #chem-view-container .chem-tool-btn.primary {
+    background: #0d9488;
+    border-color: #2dd4bf;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .chem-tool-btn.primary:hover {
+    background: #0f766e;
+    border-color: #5eead4;
+}
+body.tl-dark #chem-view-container .chem-tool-btn.danger {
+    background: #3b1319;
+    border-color: #f87171;
+    color: #fecaca;
+}
+body.tl-dark #chem-view-container .chem-tool-btn.danger:hover {
+    background: #7f1d1d;
+    border-color: #fca5a5;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .chem-pal-btn.danger {
+    color: #fca5a5;
+}
+body.tl-dark #chem-view-container .chem-pal-btn.danger span {
+    color: #fecaca;
+}
+body.tl-dark #chem-view-container .chem-pal-btn.danger:hover {
+    background: #450a0a;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .chem-pal-sep,
+body.tl-dark #chem-view-container .chem-swatch-divider {
+    background: #334155;
+}
+body #chem-view-container .cs-sar-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+}
+body #chem-view-container .cs-sar-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+body #chem-view-container .cs-sar-slider-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #334155;
+}
+body #chem-view-container .cs-sar-slider-group input[type="range"] {
+    width: 78px;
+    accent-color: #0d9488;
+    cursor: pointer;
+}
+body #chem-view-container .cs-sar-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.35fr) minmax(240px, 0.85fr);
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 220px;
+    overflow: hidden;
+}
+@media (max-width: 1100px) {
+body #chem-view-container .cs-sar-split {
+        grid-template-columns: 1fr;
+    }
+}
+body #chem-view-container .cs-sar-plot-box {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    background: #ffffff;
+}
+body #chem-view-container .cs-sar-plot-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f5e5e;
+    margin-bottom: 4px;
+}
+body #chem-view-container .cs-sar-axes {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+body #chem-view-container .cs-sar-svg {
+    width: 100%;
+    height: 205px;
+    display: block;
+}
+body #chem-view-container .cs-sar-row-selected {
+    background: #fef3c7 !important;
+}
+body.tl-dark #chem-view-container .cs-sar-filter-bar,
+body.tl-dark #chem-view-container .cs-sar-plot-box {
+    background: #0b161a;
+    border-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .cs-sar-slider-group {
+    color: #cbd5e1;
+}
+body.tl-dark #chem-view-container .cs-sar-plot-hdr {
+    color: #5eead4;
+}
+body.tl-dark #chem-view-container .cs-sar-row-selected {
+    background: #164e52 !important;
+}
+body #chem-view-container .cs-rxn-grid {
+    gap: 10px;
+    padding: 12px;
+}
+body #chem-view-container .cs-rxn-card {
+    padding: 10px 12px;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+body #chem-view-container .cs-sar-filter-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 7px 10px !important;
+    overflow-x: auto;
+}
+body #chem-view-container .cs-sar-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 1 auto;
+}
+body #chem-view-container .cs-sar-filter-bar .chem-smiles-input {
+    width: 124px !important;
+    min-width: 96px;
+}
+body #chem-view-container .cs-sar-slider-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+}
+body #chem-view-container .cs-sar-slider-group input[type="range"] {
+    width: 56px !important;
+}
+body #chem-view-container #btn-cs-reset-filters {
+    flex-shrink: 0;
+    white-space: nowrap !important;
+}
+body #chem-view-container .cs-sar-split {
+    grid-template-columns: minmax(320px, 1.45fr) minmax(260px, 0.9fr);
+    min-height: 245px;
+}
+body #chem-view-container .cs-sar-svg {
+    height: 225px;
+}
+body #chem-view-container .cs-trace-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: #f0fdfa;
+    border-bottom: 1px solid #99f6e4;
+    font-size: 11px;
+    color: #0f5e5e;
+}
+body #chem-view-container .cs-trace-bar[hidden] {
+    display: none !important;
+}
+body #chem-view-container .cs-trace-title {
+    font-weight: 800;
+}
+body #chem-view-container .cs-trace-bar input[type="range"] {
+    width: 68px;
+    accent-color: #0d9488;
+    cursor: pointer;
+}
+body.tl-dark #chem-view-container .cs-trace-bar {
+    background: #0d2b2e;
+    border-bottom-color: #164e52;
+    color: #99f6e4;
+}
+body #chem-view-container .chem-top-ribbon.cs-ribbon-v12 {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 4px 6px !important;
+    overflow: visible !important;
+    position: relative;
+    z-index: 40;
+}
+body #chem-view-container .cs-seg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 10px 4px;
+    border-right: 1px solid #d5e2e5;
+    gap: 3px;
+}
+body #chem-view-container .cs-seg:last-child {
+    border-right: none;
+}
+body #chem-view-container .cs-seg-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.02em;
+    user-select: none;
+}
+body #chem-view-container .cs-seg-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+body #chem-view-container .cs-ibtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+body #chem-view-container .cs-ibtn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+body #chem-view-container .cs-ibtn:hover {
+    background: #f0fdfa;
+    border-color: #0d9488;
+}
+body #chem-view-container .cs-ibtn.is-on {
+    background: #ccfbf1;
+    border-color: #0d9488;
+    color: #0f5e5e;
+}
+body #chem-view-container .cs-ibtn.primary {
+    background: #0f6b6c;
+    border-color: #0d5859;
+    color: #ffffff;
+}
+body #chem-view-container .cs-ibtn.primary:hover {
+    background: #0d5859;
+}
+body #chem-view-container .cs-ibtn.danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+body #chem-view-container .cs-ibtn.danger:hover {
+    background: #fee2e2;
+}
+body #chem-view-container .cs-pop-wrap {
+    position: relative;
+}
+body #chem-view-container .cs-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 9999;
+    min-width: 240px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+body #chem-view-container .cs-popover.cs-pop-wide {
+    min-width: 390px;
+}
+body #chem-view-container .cs-popover[hidden] {
+    display: none !important;
+}
+body #chem-view-container .cs-pop-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0f5e5e;
+    margin-bottom: 5px;
+}
+body #chem-view-container .cs-pop-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+body #chem-view-container .cs-pop-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+body.tl-dark #chem-view-container .cs-seg {
+    border-right-color: #1e3a40;
+}
+body.tl-dark #chem-view-container .cs-seg-lbl {
+    color: #94a3b8;
+}
+body.tl-dark #chem-view-container .cs-ibtn {
+    background: #0b161a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+body.tl-dark #chem-view-container .cs-ibtn:hover {
+    background: #162f36;
+    border-color: #2dd4bf;
+}
+body.tl-dark #chem-view-container .cs-ibtn.is-on {
+    background: #134e4a;
+    border-color: #2dd4bf;
+    color: #ccfbf1;
+}
+body.tl-dark #chem-view-container .cs-ibtn.primary {
+    background: #0d9488;
+    border-color: #2dd4bf;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .cs-ibtn.danger {
+    background: #3b1319;
+    border-color: #f87171;
+    color: #fecaca;
+}
+body.tl-dark #chem-view-container .cs-popover {
+    background: #0f1f24;
+    border-color: #1e3a40;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+body.tl-dark #chem-view-container .cs-pop-title {
+    color: #5eead4;
+}
+
+/* ---- TableLifter integration ----
+   The sample ribbon is a single row. Inside TableLifter the Chem Studio column is
+   narrower than the standalone page, so the ribbon wraps onto a second line instead
+   of clipping. At full width it stays one row, exactly as in the sample. */
+body #chem-view-container .chem-top-ribbon.cs-ribbon-v12 {
+    flex-wrap: wrap !important;
+    row-gap: 6px;
+}
+/* Keep each group and button at its natural width; when the row is full, the groups wrap. */
+body #chem-view-container .cs-seg,
+body #chem-view-container .cs-seg-btns,
+body #chem-view-container .cs-ibtn,
+body #chem-view-container .chem-top-ribbon.cs-ribbon-v12 .chem-select {
+    flex-shrink: 0 !important;
+}
+/* The 3D style dropdown should keep a fixed width; without this it stretches over the
+   buttons next to it in the Tools & Export group. */
+body #chem-view-container #chem-3d-style {
+    width: 150px !important;
+    flex: 0 0 auto !important;
+}
+/* File menu sits at the right end of the ribbon: anchor it to the right so it stays on screen. */
+body #chem-view-container #pop-io {
+    left: auto !important;
+    right: 0 !important;
+    width: 300px;
+}
+body #chem-view-container #pop-io .cs-pop-row {
+    flex-wrap: wrap;
+}
+
+/* ---- Groups ---- */
+body #chem-view-container .cs-ibtn:disabled { opacity: .45; cursor: not-allowed; }
+body #chem-view-container #pop-groups { width: 340px; }
+body #chem-view-container .cs-group-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; }
+body #chem-view-container .cs-grp-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 8px;
+    align-items: center;
+    padding: 7px 9px;
+    border: 1px solid #d5e2e5;
+    border-radius: 8px;
+    background: #ffffff;
+}
+body #chem-view-container .cs-grp-name { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+body #chem-view-container .cs-grp-meta { font-size: 11px; color: #64748b; }
+body #chem-view-container .cs-grp-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+body #chem-view-container .cs-grp-empty { font-size: 12px; color: #64748b; padding: 8px 4px; line-height: 1.4; }
+body.tl-dark #chem-view-container .cs-grp-row { background: #0b161a; border-color: #1e3a40; }
+body.tl-dark #chem-view-container .cs-grp-name { color: #e2e8f0; }
+body.tl-dark #chem-view-container .cs-grp-meta,
+body.tl-dark #chem-view-container .cs-grp-empty { color: #94a3b8; }
+/* The Groups menu sits in the middle of the ribbon; anchor it to its button so it stays on screen. */
+body #chem-view-container #pop-groups {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* ---- Main Grid: cell box, Place in Cell, sync toggle, status ---- */
+body #chem-view-container .cs-cell-input { width: 84px !important; flex: 0 0 auto !important; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; }
+body #chem-view-container .cs-toggle { min-width: 96px; }
+body #chem-view-container .cs-toggle[aria-pressed="true"] { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+body #chem-view-container .cs-toggle[aria-pressed="true"]:hover { background: #0b5f59; border-color: #0b5f59; }
+body #chem-view-container .cs-toggle[aria-pressed="false"] { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+body #chem-view-container .cs-cell-status {
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+    padding: 4px 10px; border-radius: 999px;
+    background: #eef6f5; border: 1px solid #cfe7e4; color: #0f5e5e;
+}
+body #chem-view-container .cs-cell-status.is-pending { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+body.tl-dark #chem-view-container .cs-toggle[aria-pressed="false"] { background: #0b161a; border-color: #334155; color: #cbd5e1; }
+body.tl-dark #chem-view-container .cs-cell-status { background: #0f2a2a; border-color: #1e4d4a; color: #99f6e4; }
+body.tl-dark #chem-view-container .cs-cell-status.is-pending { background: #3a2410; border-color: #9a5b1f; color: #fdba74; }
+
+/* ---- UX pass: ribbon rows, Color popover sections ---- */
+/* Forces the Groups / Main Grid / Tools & Export segments onto their own row. */
+body #chem-view-container .cs-ribbon-break { flex-basis: 100%; height: 0; }
+
+body #chem-view-container #pop-colors { width: 330px; }
+body #chem-view-container #pop-colors .cs-pop-title { margin-top: 2px; }
+body #chem-view-container #pop-colors .cs-pop-title + .cs-pop-row { margin-bottom: 8px; }
+body #chem-view-container .cs-pop-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+body #chem-view-container .cs-pop-foot #btn-chem-color-all { flex: 0 0 auto; white-space: nowrap; }
+body #chem-view-container .cs-pop-hint { font-size: 11px; line-height: 1.35; color: #64748b; }
+
+body.tl-dark #chem-view-container .cs-pop-foot { border-top-color: #26364f; }
+body.tl-dark #chem-view-container .cs-pop-hint { color: #94a3b8; }
+/* No divider at the end of a row (the segment before the row break). */
+body #chem-view-container .cs-seg:has(+ .cs-ribbon-break) { border-right: 0; }
+/* Groups now sits at the start of the second row, so its menu opens to the right. */
+body #chem-view-container #pop-groups { left: 0 !important; right: auto !important; }
+
+/* ---- Chem documents (tabs): the free canvas and the cells opened for editing ---- */
+body #chem-view-container .cs-doc-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+body #chem-view-container .cs-doc-tabs:empty { display: none; }
+body #chem-view-container .cs-doc-tab {
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 12px;
+    border: 1px solid #d5e2e5; border-radius: 8px 8px 0 0; background: #f1f5f9; color: #334155;
+    font-size: 12px; font-weight: 700; cursor: pointer; user-select: none;
+}
+body #chem-view-container .cs-doc-tab:hover { background: #e6f0f1; }
+body #chem-view-container .cs-doc-tab.is-active { background: #ffffff; color: #0f5e5e; border-bottom-color: #ffffff; box-shadow: inset 0 2px 0 #0f766e; }
+body #chem-view-container .cs-doc-tab:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+body #chem-view-container .cs-doc-pending { color: #ea580c; font-size: 10px; line-height: 1; }
+body #chem-view-container .cs-doc-close {
+    width: 20px; height: 20px; border: 0; border-radius: 6px; background: transparent;
+    color: #64748b; font-size: 15px; line-height: 1; cursor: pointer; padding: 0;
+}
+body #chem-view-container .cs-doc-close:hover { background: #fde2e2; color: #b91c1c; }
+body.tl-dark #chem-view-container .cs-doc-tab { background: #0b161a; border-color: #1e3a40; color: #cbd5e1; }
+body.tl-dark #chem-view-container .cs-doc-tab.is-active { background: #121c2e; color: #99f6e4; }
+
+/* ---- Storage quota save-failure banner ---- */
+body #chem-view-container .cs-save-fail-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; margin: 0 0 8px; border-radius: 8px;
+    background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;
+    font-size: 12px; font-weight: 600;
+}
+body.tl-dark #chem-view-container .cs-save-fail-banner {
+    background: #2b1317; border-color: #7f1d1d; color: #fecaca;
+}
+
+/* ---- Chem Studio Single-Row Pill Ribbon (v14) ---- */
+
+/* 1. Compact segmented workspace mode bar */
+body #chem-view-container .cs-mode-bar {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    background: #e9ecf2;
+    border: 1px solid #d5dbe6;
+}
+body #chem-view-container .cs-mode-tab {
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+body #chem-view-container .cs-mode-tab:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: transparent;
+    color: #0f172a;
+}
+body #chem-view-container .cs-mode-tab.is-active {
+    background: #ffffff;
+    border-color: #d5dbe6;
+    color: #0f5e5e;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+body #chem-view-container .cs-mode-tab[aria-selected="true"] {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+body.tl-dark #chem-view-container .cs-mode-bar {
+    background: #0d1720;
+    border-color: #1e3342;
+}
+body.tl-dark #chem-view-container .cs-mode-tab {
+    color: #94a3b8;
+}
+body.tl-dark #chem-view-container .cs-mode-tab.is-active {
+    background: #172836;
+    border-color: #2b4a5e;
+    color: #5eead4;
+}
+
+/* 2. Single-row soft slate ribbon bar (matches ChemDraw / MarvinJS aesthetic) */
+body #chem-view-container .chem-top-ribbon.cs-ribbon-v14 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    background: #e9ecf2;
+    border: 1px solid #d5dbe6;
+    border-radius: 8px;
+    padding: 4px 4px 6px !important;
+    margin-bottom: 6px;
+    gap: 0 !important;
+    row-gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+body.tl-dark #chem-view-container .chem-top-ribbon.cs-ribbon-v14 {
+    background: #0d1720;
+    border-color: #1e3342;
+    box-shadow: none;
+}
+
+/* Segments: compact natural width, full-height subtle divider, clean normal-case title */
+body #chem-view-container .cs-ribbon-v14 .cs-seg {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 10px 3px;
+    border-right: 1px solid #cfd6e3;
+    gap: 4px;
+}
+body #chem-view-container .cs-ribbon-v14 .cs-seg:last-child {
+    border-right: 0;
+}
+body.tl-dark #chem-view-container .cs-ribbon-v14 .cs-seg {
+    border-right-color: #1e3342;
+}
+body #chem-view-container .cs-ribbon-v14 .cs-seg-lbl {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #334155;
+    line-height: 1.1;
+}
+body.tl-dark #chem-view-container .cs-ribbon-v14 .cs-seg-lbl {
+    color: #94a3b8;
+}
+body #chem-view-container .cs-ribbon-v14 .cs-seg-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 3. Floating white joined pill groups */
+body #chem-view-container .cs-pill-group {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #d4dbe6;
+    border-radius: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+    padding: 0;
+}
+body.tl-dark #chem-view-container .cs-pill-group {
+    background: #13212e;
+    border-color: #263d4f;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* Buttons inside pill groups share hairline dividers & seamless corners */
+body #chem-view-container .cs-pill-group .cs-ibtn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 8px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none !important;
+    position: relative;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.cs-icon-only {
+    width: 30px;
+    padding: 0;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.cs-caret-btn {
+    width: 22px;
+    min-width: 22px;
+    padding: 0;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+}
+body #chem-view-container .cs-pill-group > *:not(:first-child) {
+    border-left: 1px solid #e4e9f1;
+}
+body.tl-dark #chem-view-container .cs-pill-group > *:not(:first-child) {
+    border-left-color: #243848;
+}
+body #chem-view-container .cs-pill-group > :first-child,
+body #chem-view-container .cs-pill-group > :first-child > .cs-ibtn {
+    border-top-left-radius: 6px !important;
+    border-bottom-left-radius: 6px !important;
+}
+body #chem-view-container .cs-pill-group > :last-child,
+body #chem-view-container .cs-pill-group > :last-child > .cs-ibtn {
+    border-top-right-radius: 6px !important;
+    border-bottom-right-radius: 6px !important;
+}
+
+/* Hover & active states inside pills */
+body #chem-view-container .cs-pill-group .cs-ibtn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.is-on {
+    background: #e6f4f1;
+    color: #0f5e5e;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.cs-danger-subtle {
+    color: #64748b;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.cs-danger-subtle:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.primary {
+    background: #0f766e;
+    color: #ffffff;
+    padding: 0 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+body #chem-view-container .cs-pill-group .cs-ibtn.primary:hover {
+    background: #0d625b;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .cs-pill-group .cs-ibtn {
+    color: #e2e8f0;
+}
+body.tl-dark #chem-view-container .cs-pill-group .cs-ibtn:hover {
+    background: #1c3142;
+    color: #ffffff;
+}
+body.tl-dark #chem-view-container .cs-pill-group .cs-ibtn.is-on {
+    background: #113b3a;
+    color: #5eead4;
+}
+body.tl-dark #chem-view-container .cs-pill-group .cs-ibtn.cs-danger-subtle:hover {
+    background: #3a161c;
+    color: #fca5a5;
+}
+
+/* Sync toggle inside pill */
+body #chem-view-container .cs-pill-group .cs-toggle {
+    min-width: auto;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 11.5px;
+}
+body #chem-view-container .cs-pill-group .cs-toggle::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+body #chem-view-container .cs-pill-group .cs-toggle[aria-pressed="true"] {
+    background: #f0fdfa;
+    color: #0f5e5e;
+}
+body #chem-view-container .cs-pill-group .cs-toggle[aria-pressed="true"]::before {
+    background: #10b981;
+}
+body #chem-view-container .cs-pill-group .cs-toggle[aria-pressed="false"] {
+    background: transparent;
+    color: #64748b;
+}
+body #chem-view-container .cs-pill-group .cs-toggle[aria-pressed="false"]::before {
+    background: #94a3b8;
+}
+body.tl-dark #chem-view-container .cs-pill-group .cs-toggle[aria-pressed="true"] {
+    background: #0e2f2f;
+    color: #5eead4;
+}
+
+/* 3D Style select joined cleanly inside pill */
+body:not(.tl-dark) #chem-view-container .cs-pill-group #chem-3d-style,
+body.tl-dark #chem-view-container .cs-pill-group #chem-3d-style {
+    height: 30px !important;
+    width: 106px !important;
+    border: 0 !important;
+    border-radius: 0 6px 6px 0 !important;
+    background: transparent !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 0 6px;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+body:not(.tl-dark) #chem-view-container .cs-pill-group #chem-3d-style {
+    color: #1e293b;
+}
+body.tl-dark #chem-view-container .cs-pill-group #chem-3d-style {
+    color: #e2e8f0;
+}
+
+/* Tiny caret & numeric badge */
+body #chem-view-container .cs-caret {
+    font-size: 10px;
+    color: #64748b;
+    line-height: 1;
+}
+body #chem-view-container .cs-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+body.tl-dark #chem-view-container .cs-count-pill {
+    background: #23384a;
+    color: #cbd5e1;
+}
+
+/* Hide passive "Not linked to a cell" text; show compact pill only when linked or pending */
+body #chem-view-container .cs-cell-status:not(.is-synced):not(.is-pending) {
+    display: none;
+}
+body #chem-view-container .cs-cell-status.is-synced,
+body #chem-view-container .cs-cell-status.is-pending {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Anchor right-side popovers so they never clip off-screen */
+body #chem-view-container #pop-groups,
+body #chem-view-container #pop-structures,
+body #chem-view-container #pop-io {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* Screen-reader only helper */
+body #chem-view-container .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 4. Flush-mounted document tabs attached cleanly to workspace */
+body #chem-view-container .cs-doc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 2px 0 6px;
+    padding: 0 2px;
+    border-bottom: 1px solid #d5dbe6;
+}
+body.tl-dark #chem-view-container .cs-doc-tabs {
+    border-bottom-color: #1e3342;
+}
+body #chem-view-container .cs-doc-tab {
+    height: 28px;
+    padding: 0 6px 0 11px;
+    border-radius: 7px 7px 0 0;
+    font-size: 11.5px;
+    margin-bottom: -1px;
+}
+body #chem-view-container .cs-doc-tab.is-active {
+    background: #ffffff;
+    color: #0f5e5e;
+    border-color: #d5dbe6 #d5dbe6 #ffffff;
+    box-shadow: inset 0 2px 0 #0f766e;
+}
+body.tl-dark #chem-view-container .cs-doc-tab.is-active {
+    background: #121c2e;
+    color: #5eead4;
+    border-color: #1e3342 #1e3342 #121c2e;
+}
