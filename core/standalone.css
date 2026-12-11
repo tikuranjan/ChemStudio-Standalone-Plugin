@@ -126,3 +126,70 @@ body.tl-dark .cs-shell-btn:hover {
     white-space: nowrap;
     border: 0;
 }
+
+
+/* In-App Setup & Help Modal */
+.cs-help-modal[hidden] { display: none; }
+.cs-help-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+.cs-help-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+}
+.cs-help-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(1080px, 96vw);
+    height: min(760px, 90vh);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+body.tl-dark .cs-help-dialog {
+    background: #0f172a;
+    border-color: #334155;
+}
+.cs-help-dialog-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #d5dfe2;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #0f5f5b;
+}
+body.tl-dark .cs-help-dialog-hdr {
+    border-bottom-color: #26364f;
+    color: #5eead4;
+}
+.cs-help-dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.cs-help-dialog-actions a.cs-shell-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.cs-help-iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    border: 0;
+    background: #eef3f4;
+}

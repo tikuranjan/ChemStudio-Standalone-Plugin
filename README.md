@@ -74,4 +74,3 @@ Then open `http://localhost:3000/core/index.html` in your browser. Clicking **In
 4. Replace `https://YOUR_HTTPS_HOST` in `ChemStudioDialog.html` with your hosted URL.
 5. Save, reload the Google Doc, and click **Chem Studio → Open 2D / 3D Editor**.
    * Structures are inserted at the cursor as inline PNGs with `CHEM_STUDIO_JSON:` stored in the image's Alt Description so **Chem Studio → Edit Selected Molecule** can reopen them for editing.
-# ChemStudio-Standalone-Plugin

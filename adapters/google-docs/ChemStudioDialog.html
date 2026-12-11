@@ -7,15 +7,21 @@
   </style>
 </head>
 <body>
-  <!-- Option A (Recommended): Point to your HTTPS-hosted core/index.html -->
-  <iframe id="cs-frame" src="https://YOUR_HTTPS_HOST/core/index.html?host=google-docs"></iframe>
+  <iframe id="cs-frame" src=""></iframe>
 
   <script>
+    // Replace with your HTTPS static host URL (no trailing slash)
+    var BASE_HOST = 'https://YOUR_HTTPS_HOST';
+    var pageMode = <?!= JSON.stringify(typeof pageMode !== 'undefined' ? pageMode : 'editor') ?>;
     var initialChemJson = <?!= JSON.stringify(initialChemJson || '') ?>;
     var frame = document.getElementById('cs-frame');
 
+    frame.src = pageMode === 'help'
+      ? BASE_HOST + '/core/help.html#google-docs'
+      : BASE_HOST + '/core/index.html?host=google-docs';
+
     frame.addEventListener('load', function () {
-      if (initialChemJson) {
+      if (pageMode === 'editor' && initialChemJson) {
         try {
           frame.contentWindow.postMessage({
             type: 'CHEM_STUDIO_LOAD',

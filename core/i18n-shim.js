@@ -230,6 +230,28 @@
 
     window.TRANSLATIONS = { en: EN };
 
+    window.escapeHtml = function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    };
+
+    window.colIdxToLetters = function colIdxToLetters(idx) {
+        let n = Number(idx);
+        if (!Number.isFinite(n) || n < 0) return 'A';
+        let out = '';
+        n = Math.floor(n);
+        while (n >= 0) {
+            out = String.fromCharCode(65 + (n % 26)) + out;
+            n = Math.floor(n / 26) - 1;
+        }
+        return out;
+    };
+
+
     window.t = function t(key, params) {
         let s = (EN[key] !== undefined) ? EN[key] : key;
         if (params) {

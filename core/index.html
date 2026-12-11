@@ -23,6 +23,7 @@
             <span id="cs-host-badge" class="cs-host-badge">Standalone Web</span>
         </div>
         <div class="cs-shell-actions">
+            <button type="button" id="btn-cs-open-help" class="cs-shell-btn" title="Open Setup &amp; Help Guide">❓ Setup &amp; Help</button>
             <button type="button" id="btn-cs-theme-toggle" class="cs-shell-btn">🌙 Dark</button>
         </div>
     </header>
@@ -567,5 +568,20 @@
     <script src="host-bridge.js"></script>
     <script src="chem-studio-ui.js"></script>
     <script src="chem-studio.js"></script>
+
+    <!-- In-App Setup & Help Modal (Custom Dialog) -->
+    <div id="cs-help-modal" class="cs-help-modal" role="dialog" aria-modal="true" aria-labelledby="cs-help-modal-title" hidden>
+        <div class="cs-help-backdrop" data-close-help></div>
+        <div class="cs-help-dialog">
+            <div class="cs-help-dialog-hdr">
+                <span id="cs-help-modal-title">Chem Studio — Setup &amp; Help Guide</span>
+                <div class="cs-help-dialog-actions">
+                    <a id="cs-help-newtab" href="help.html" target="_blank" rel="noopener noreferrer" class="cs-shell-btn">↗ Open in New Tab</a>
+                    <button type="button" id="btn-cs-close-help" class="cs-shell-btn" aria-label="Close Help Guide">✕ Close</button>
+                </div>
+            </div>
+            <iframe id="cs-help-iframe" class="cs-help-iframe" title="Chem Studio Setup and Help Guide"></iframe>
+        </div>
+    </div>
 </body>
 </html>

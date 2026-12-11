@@ -186,6 +186,42 @@
             themeBtn.textContent = document.body.classList.contains('tl-dark') ? '☀️ Light' : '🌙 Dark';
         }
 
+
+        // In-App Setup & Help Modal wiring
+        const helpBtn = document.getElementById('btn-cs-open-help');
+        const helpModal = document.getElementById('cs-help-modal');
+        const helpIframe = document.getElementById('cs-help-iframe');
+        const helpNewTab = document.getElementById('cs-help-newtab');
+        const helpCloseBtn = document.getElementById('btn-cs-close-help');
+
+        function getHelpUrl() {
+            const hashMap = { 'google-docs': '#google-docs', 'excel': '#excel', 'zoho-sheet': '#zoho-sheet' };
+            return 'help.html' + (hashMap[activeHost] || '');
+        }
+        function openHelpModal() {
+            if (!helpModal) return;
+            const url = getHelpUrl();
+            if (helpIframe) helpIframe.src = url;
+            if (helpNewTab) helpNewTab.href = url;
+            helpModal.hidden = false;
+            if (helpCloseBtn) helpCloseBtn.focus();
+        }
+        function closeHelpModal() {
+            if (!helpModal || helpModal.hidden) return;
+            helpModal.hidden = true;
+            if (helpBtn) helpBtn.focus();
+        }
+        if (helpBtn) helpBtn.addEventListener('click', openHelpModal);
+        if (helpCloseBtn) helpCloseBtn.addEventListener('click', closeHelpModal);
+        if (helpModal) {
+            helpModal.addEventListener('click', (ev) => {
+                if (ev.target && ev.target.hasAttribute('data-close-help')) closeHelpModal();
+            });
+            document.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Escape' && !helpModal.hidden) closeHelpModal();
+            });
+        }
+
         setTimeout(loadInitialStateIfPresent, 250);
     });
 })();

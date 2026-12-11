@@ -15,12 +15,15 @@ function onOpen() {
     .createMenu('Chem Studio')
     .addItem('Open 2D / 3D Editor', 'openChemStudioDialog')
     .addItem('Edit Selected Molecule', 'editSelectedMolecule')
+    .addSeparator()
+    .addItem('Setup & Help Guide', 'openChemStudioHelp')
     .addToUi();
 }
 
 function openChemStudioDialog(initialChemJson) {
   var template = HtmlService.createTemplateFromFile('ChemStudioDialog');
   template.initialChemJson = initialChemJson || '';
+  template.pageMode = 'editor';
   var html = template.evaluate()
     .setWidth(1120)
     .setHeight(740)
@@ -94,4 +97,16 @@ function editSelectedMolecule() {
   }
 
   DocumentApp.getUi().alert('The selected element does not contain editable Chem Studio data.');
+}
+
+
+function openChemStudioHelp() {
+  var template = HtmlService.createTemplateFromFile('ChemStudioDialog');
+  template.initialChemJson = '';
+  template.pageMode = 'help';
+  var html = template.evaluate()
+    .setWidth(1040)
+    .setHeight(720)
+    .setSandboxMode(HtmlService.SandboxMode.IFRAME);
+  DocumentApp.getUi().showModalDialog(html, 'Chem Studio — Setup & Help Guide');
 }
